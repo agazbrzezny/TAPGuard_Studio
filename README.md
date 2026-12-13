@@ -1,12 +1,27 @@
 # TAPGuard Studio
 
+This repository contains the implementation and examples that accompany our paper for the AAMAS 2027 Demonstration Track, *TAPGuard Studio: Interactive Analysis of Unsafe Schedules and Ordering Repairs in Multi-Agent Workflows*.
+
+**Paper authors**
+
+- **Agnieszka M. Zbrzezny** — Research and Academic Computer Network (NASK), Warsaw, Poland
+- **Tomasz Krzywicki** — Gdańsk University of Technology, Department of Teleinformation Networks, Faculty of Electronics, Telecommunications and Informatics, Gdańsk, Poland
+
 A workflow can pass every check when its actions run in the order written down. What happens when two agents run concurrently and one changes a value the other is about to use?
 
 We built TAPGuard Studio to study this question on finite workflow models. You can compare the listed order with other orders allowed by the same prerequisites, replay a counterexample one action at a time, and check whether an extra prerequisite fixes the problem while still allowing every action to finish.
 
 ## Run locally
 
-On macOS or Linux, install Python 3.12 and run this command from the repository root:
+Install Python 3.12 with virtual environment support. From the repository root, run the launcher for your system.
+
+**Linux**
+
+```bash
+bash run_linux.sh
+```
+
+**macOS**
 
 ```bash
 bash START_TAPGUARD_MAC.command
