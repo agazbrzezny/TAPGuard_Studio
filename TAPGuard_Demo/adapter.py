@@ -97,7 +97,7 @@ def parse_and_load(source: str | bytes) -> tuple[dict, list[Action]]:
     if not isinstance(obj, dict) or not isinstance(obj.get("actions"), list):
         raise ValueError("Expected a JSON object containing an 'actions' list")
     if len(obj["actions"]) > 60:
-        raise ValueError("Demo supports at most 60 actions; use reproduce.sh for large corpora")
+        raise ValueError("Demo supports at most 60 actions")
     fd, name = tempfile.mkstemp(suffix=".json", prefix="tapguard_demo_")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as out:

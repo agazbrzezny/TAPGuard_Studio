@@ -1,6 +1,6 @@
 """Opt-in TAPGuard Studio v4 experiments. TAPGuard R7 engine is unchanged.
 
-Guided repair: faithful adaptation of user-supplied rebuttal experiment E7b.
+Guided repair: faithful adaptation of the E7b guided-repair experiment.
 Super-step scheduler: faithful adaptation of E3 (predicted semantics, NOT a
 live LangGraph run). Monitor probability: adaptation of E2.
 
