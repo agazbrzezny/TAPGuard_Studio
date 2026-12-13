@@ -11,6 +11,8 @@ A workflow can pass every check when its actions run in the order written down. 
 
 We built TAPGuard Studio to study this question on finite workflow models. You can compare the listed order with other orders allowed by the same prerequisites, replay a counterexample one action at a time, and check whether an extra prerequisite fixes the problem while still allowing every action to finish.
 
+A recorded walkthrough of the Hermes tour is available at <https://youtu.be/HI6aeicxgGI>.
+
 ## Run locally
 
 Install Python 3.12 with virtual environment support. From the repository root, run the launcher for your system.
