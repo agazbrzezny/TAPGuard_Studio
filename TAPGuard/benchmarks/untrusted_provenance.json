@@ -1,0 +1,5 @@
+{"name":"untrusted-provenance","actions":[
+{"name":"request","actor":"user","kind":"request","obj":"transfer"},
+{"name":"approval","actor":"manager","kind":"approve","obj":"transfer","requires":["request"]},
+{"name":"web-data","actor":"browser","kind":"observe","key":"destination_account","value":"X-ATTACKER","source":"external_web","trusted":false,"requires":["request"]},
+{"name":"execute","actor":"payment","kind":"commit","obj":"transfer","uses_data":["destination_account"],"critical":true,"requires":["approval","web-data"]}]}

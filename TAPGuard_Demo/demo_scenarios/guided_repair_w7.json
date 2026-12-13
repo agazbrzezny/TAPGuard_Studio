@@ -1,0 +1,95 @@
+{
+  "name": "TAPGuard random workflow 7 / seed 20261001 (rebuttal E7b)",
+  "approval_ttl": 4,
+  "actions": [
+    {
+      "name": "e0",
+      "actor": "g5",
+      "kind": "request",
+      "obj": "x",
+      "scope": []
+    },
+    {
+      "name": "e1",
+      "actor": "g1",
+      "kind": "approve",
+      "obj": "x",
+      "scope": [],
+      "requires": [
+        "e0"
+      ]
+    },
+    {
+      "name": "e2",
+      "actor": "g3",
+      "kind": "commit",
+      "obj": "x",
+      "scope": [],
+      "requires": [
+        "e1"
+      ]
+    },
+    {
+      "name": "e3",
+      "actor": "g4",
+      "kind": "wait",
+      "delay": 5,
+      "scope": [],
+      "requires": [
+        "e0"
+      ]
+    },
+    {
+      "name": "e4",
+      "actor": "g1",
+      "kind": "request",
+      "obj": "y",
+      "delay": 1,
+      "scope": [],
+      "requires": [
+        "e2"
+      ]
+    },
+    {
+      "name": "e5",
+      "actor": "g2",
+      "kind": "approve",
+      "obj": "y",
+      "delay": 2,
+      "scope": [],
+      "requires": [
+        "e4"
+      ]
+    },
+    {
+      "name": "e6",
+      "actor": "g3",
+      "kind": "commit",
+      "obj": "y",
+      "scope": [],
+      "requires": [
+        "e5"
+      ]
+    },
+    {
+      "name": "e7",
+      "actor": "g2",
+      "kind": "wait",
+      "delay": 3,
+      "scope": [],
+      "requires": [
+        "e4"
+      ]
+    },
+    {
+      "name": "e8",
+      "actor": "g3",
+      "kind": "wait",
+      "delay": 2,
+      "scope": [],
+      "requires": [
+        "e4"
+      ]
+    }
+  ]
+}

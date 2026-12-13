@@ -1,0 +1,5 @@
+{"name":"safe-purchase","approval_ttl":30,"actions":[
+{"name":"request","actor":"requester","kind":"request","obj":"purchase"},
+{"name":"approval","actor":"manager","kind":"approve","obj":"purchase","delay":2,"requires":["request"]},
+{"name":"bank-data","actor":"bank","kind":"observe","key":"destination_account","value":"ACME","source":"bank_registry","trusted":true,"requires":["request"]},
+{"name":"execute","actor":"payment","kind":"commit","obj":"purchase","delay":2,"uses_data":["destination_account"],"critical":true,"requires":["approval","bank-data"]}]}

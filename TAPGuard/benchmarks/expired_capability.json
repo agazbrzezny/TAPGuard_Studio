@@ -1,0 +1,4 @@
+{"name":"expired-capability","actions":[
+{"name":"root","actor":"worker","kind":"issue_cap","tool":"filesystem","scope":["read"],"ttl":5,"depth_left":1,"cap_id":"c0"},
+{"name":"wait","actor":"env","kind":"wait","delay":6,"requires":["root"]},
+{"name":"read","actor":"worker","kind":"tool_call","tool":"filesystem","operation":"read","cap_id":"c0","requires":["wait"]}]}

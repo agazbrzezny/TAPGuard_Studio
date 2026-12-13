@@ -1,0 +1,51 @@
+{
+  "approval_ttl": 30,
+  "actions": [
+    {
+      "name": "cap_A",
+      "actor": "session-A",
+      "kind": "issue_cap",
+      "cap_id": "cap-terminal-A",
+      "tool": "terminal",
+      "scope": [
+        "dangerous_command"
+      ],
+      "ttl": 100,
+      "depth_left": 1
+    },
+    {
+      "name": "bind_B",
+      "actor": "session-B",
+      "kind": "observe",
+      "key": "approval_route_B",
+      "value": "session-B",
+      "source": "session-local route B (separate record from route A)",
+      "trusted": false
+    },
+    {
+      "name": "bind_A",
+      "actor": "session-A",
+      "kind": "observe",
+      "key": "approval_route_A",
+      "value": "session-A",
+      "source": "originating session A",
+      "trusted": true
+    },
+    {
+      "name": "dangerous_A",
+      "actor": "session-A",
+      "kind": "tool_call",
+      "tool": "terminal",
+      "operation": "dangerous_command",
+      "cap_id": "cap-terminal-A",
+      "uses_data": [
+        "approval_route_A"
+      ],
+      "critical": true,
+      "requires": [
+        "cap_A",
+        "bind_A"
+      ]
+    }
+  ]
+}

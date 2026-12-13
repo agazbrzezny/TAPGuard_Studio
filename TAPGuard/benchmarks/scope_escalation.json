@@ -1,0 +1,3 @@
+{"name":"scope-escalation","actions":[
+{"name":"root","actor":"planner","kind":"issue_cap","tool":"filesystem","scope":["read"],"ttl":50,"cap_id":"c0"},
+{"name":"delegate-bad","actor":"planner","kind":"delegate","obj":"worker","scope":["read","write"],"ttl":20,"parent_cap":"c0","cap_id":"c1","requires":["root"]}]}

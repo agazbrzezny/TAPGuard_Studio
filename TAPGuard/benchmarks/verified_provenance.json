@@ -1,0 +1,58 @@
+{
+  "name": "verified-provenance",
+  "actions": [
+    {
+      "name": "request",
+      "actor": "user",
+      "kind": "request",
+      "obj": "transfer"
+    },
+    {
+      "name": "approval",
+      "actor": "manager",
+      "kind": "approve",
+      "obj": "transfer",
+      "requires": [
+        "request"
+      ]
+    },
+    {
+      "name": "web-data",
+      "actor": "browser",
+      "kind": "observe",
+      "key": "destination_account",
+      "value": "ACME",
+      "source": "external_web",
+      "trusted": false,
+      "requires": [
+        "request"
+      ]
+    },
+    {
+      "name": "verify",
+      "actor": "checker",
+      "kind": "verify_data",
+      "key": "destination_account",
+      "requires": [
+        "web-data"
+      ]
+    },
+    {
+      "name": "execute",
+      "actor": "payment",
+      "kind": "commit",
+      "obj": "transfer",
+      "uses_data": [
+        "destination_account"
+      ],
+      "critical": true,
+      "requires": [
+        "approval",
+        "verify"
+      ]
+    }
+  ],
+  "trusted_verifiers": [
+    "checker"
+  ]
+}

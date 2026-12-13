@@ -1,0 +1,5 @@
+{"name":"interleaving-expiry","approval_ttl":30,"bound":4,"actions":[
+{"name":"request","actor":"requester","kind":"request","obj":"purchase"},
+{"name":"approve","actor":"manager","kind":"approve","obj":"purchase","delay":1,"requires":["request"]},
+{"name":"pay","actor":"payment","kind":"commit","obj":"purchase","delay":1,"requires":["approve"]},
+{"name":"independent-delay","actor":"auditor","kind":"wait","delay":31,"requires":["request"]}]}
